@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.13.2 on win32)" generated="2025-10-16T10:28:58.640432" rpa="false" schemaversion="5">
+<suite id="s1" name="Filters" source="C:\Users\danh.nguyen\Downloads\Discover_Test-20251016T014219Z-1-001\Discover_Test\tests\filters.robot">
+<test id="s1-t1" name="CAT-001" line="12">
+<kw name="Open Web Site" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:28:59.556715" level="INFO">Opening browser 'chrome' to base url 'https://tmdb-discover.surge.sh'.</msg>
+<arg>${url_test}</arg>
+<arg>${browser_test}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-16T10:28:59.556284" elapsed="8.674647"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.231540" elapsed="0.029952"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>text=Previous</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.261759" elapsed="0.022368"/>
+</kw>
+<doc>Open web site</doc>
+<status status="PASS" start="2025-10-16T10:28:59.554945" elapsed="8.729374"/>
+</kw>
+<kw name="Verify Homepage Shows Default Content" owner="home">
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:08.295908" level="INFO">${url} = https://tmdb-discover.surge.sh/popular</msg>
+<var>${url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.286353" elapsed="0.009611"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${url}</arg>
+<arg>${BASE_URL}/popular</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.296168" elapsed="0.000244"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${POPULAR_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.296579" elapsed="0.037211"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${TREND_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.334159" elapsed="0.030786"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${NEWEST_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.365285" elapsed="0.025138"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${TOP_RATE_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.390776" elapsed="0.026774"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.417797" elapsed="0.030352"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>text=Movie</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.448457" elapsed="0.030329"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>text=Select...</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.479100" elapsed="0.017194"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>1900</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.496658" elapsed="0.019886"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>2024</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.516917" elapsed="0.020489"/>
+</kw>
+<doc>Verify Homepage Shows Default Content</doc>
+<status status="PASS" start="2025-10-16T10:29:08.285725" elapsed="0.251918"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-16T10:29:08.539498" level="INFO">${param_test} = {'page': '1', 'api_key': 'add494e96808c55b3ee7f940c9d5e5b6'}</msg>
+<var>${param_test}</var>
+<arg>page=1</arg>
+<arg>api_key=${API_KEY}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.538360" elapsed="0.001199"/>
+</kw>
+<kw name="API Get Popular Of Movie Type" owner="common">
+<kw name="API Get Request" owner="common">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-10-16T10:29:08.542422" level="INFO">${full_url} = https://api.themoviedb.org/3/movie/popular</msg>
+<var>${full_url}</var>
+<arg>${base_url}${endpoint}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.542033" elapsed="0.000445"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-10-16T10:29:08.543183" level="INFO">Creating Session using : alias=api_session, url=https://api.themoviedb.org/3, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>api_session</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-16T10:29:08.542901" elapsed="0.000668"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-16T10:29:08.544294" level="INFO">${headers} = {'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.543913" elapsed="0.000431"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-16T10:29:08.544872" level="INFO">${params_dict} = {}</msg>
+<var>${params_dict}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.544588" elapsed="0.000334"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Copy Dictionary" owner="Collections">
+<arg>${params}</arg>
+<arg>${params_dict}</arg>
+<doc>Returns a copy of the given dictionary.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.545719" elapsed="0.000559"/>
+</kw>
+<arg>${params} != ${NONE}</arg>
+<arg>Copy Dictionary</arg>
+<arg>${params}</arg>
+<arg>${params_dict}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.545167" elapsed="0.001267"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-10-16T10:29:09.128081" level="INFO">GET Request : url=https://api.themoviedb.org/3/movie/popular?page=1&amp;api_key=add494e96808c55b3ee7f940c9d5e5b6 
+ path_url=/3/movie/popular?page=1&amp;api_key=add494e96808c55b3ee7f940c9d5e5b6 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2025-10-16T10:29:09.128324" level="INFO">GET Response : url=https://api.themoviedb.org/3/movie/popular?page=1&amp;api_key=add494e96808c55b3ee7f940c9d5e5b6 
+ status=200, reason=OK 
+ headers={'Content-Type': 'application/json;charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Date': 'Thu, 16 Oct 2025 01:52:09 GMT', 'Content-Encoding': 'gzip', 'Server': 'openresty', 'Cache-Control': 'public, max-age=22898', 'x-memc': 'HIT', 'x-memc-key': '2f758009570fe2db9166b6053e2300308beb52a0a10f53d6d9f2aad432c19d1e', 'x-memc-age': '2875', 'x-memc-expires': '22898', 'x-az': 'us-east-1c', 'x-task-id': '60643f0b2b1e49c4aacd624a9af38344', 'ETag': 'W/"0dab89e33af0707966ea5150e39ce442"', 'Vary': 'accept-encoding, Origin', 'X-Cache': 'Hit from cloudfront', 'Via': '1.1 35e1edfec796bceba5fff60dda515b66.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'YVR52-P1', 'Alt-Svc': 'h3=":443"; ma=86400', 'X-Amz-Cf-Id': '-jNb2tNao_C-fcUeDQ95fRY4FuoFPQOcOAU1ybO8UNA3oMOylPaAYg==', 'Age': '5968'} 
+ body={"page":1,"results":[{"adult":false,"backdrop_path":"/9DYFYhmbXRGsMhfUgXM3VSP9uLX.jpg","genre_ids":[27],"id":1038392,"original_language":"en","original_title":"The Conjuring: Last Rites","overview":"Paranormal investigators Ed and Lorraine Warren take on one last terrifying case involving mysterious entities they must confront.","popularity":432.9578,"poster_path":"/7JzOmJ1fIU43I3gLHYsY8UzNzjG.jpg","release_date":"2025-09-03","title":"The Conjuring: Last Rites","video":false,"vote_average":7.0,"vote_count":953},{"adult":false,"backdrop_path":"/ax2qCKU6tUhdkStiCnrDdXKA5xC.jpg","genre_ids":[28,12],"id":1086910,"original_language":"en","original_title":"The Lost Princess","overview":"After an Ayahuasca vision transports him to a haunted castle, Alec meets Hanna who tales him the story of her mother's forced marriage and how the forbidden passion with her father was in danger when the princess pregnancy became obvious","popularity":280.8371,"poster_path":"/31S2ISsDtbnxb0kuXZl1SxSMD0K.jpg","release_date":"2025-10-16","title":"The Lost Princess","video":false,"vote_average":6.3,"vote_count":24},{"adult":false,"backdrop_path":"/1RgPyOhN4DRs225BGTlHJqCudII.jpg","genre_ids":[16,28,14,53],"id":1311031,"original_language":"ja","original_title":"劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来","overview":"The Demon Slayer Corps are drawn into the Infinity Castle, where Tanjiro, Nezuko, and the Hashira face terrifying Upper Rank demons in a desperate fight as the final battle against Muzan Kibutsuji begins.","popularity":284.9423,"poster_path":"/sUsVimPdA1l162FvdBIlmKBlWHx.jpg","release_date":"2025-07-18","title":"Demon Slayer: Kimetsu no Yaiba Infinity Castle","video":false,"vote_average":7.8,"vote_count":459},{"adult":false,"backdrop_path":"/iZLqwEwUViJdSkGVjePGhxYzbDb.jpg","genre_ids":[878,53],"id":755898,"original_language":"en","original_title":"War of the Worlds","overview":"Will Radford is a top analyst for Homeland Security who tracks potential threats through a mass surveillance program, until one day an attack by an unknown entity leads him to question whether the government is hiding something from him... and from the rest of the world.","popularity":288.3355,"poster_path":"/yvirUYrva23IudARHn3mMGVxWqM.jpg","release_date":"2025-07-29","title":"War of the Worlds","video":false,"vote_average":4.3,"vote_count":631},{"adult":false,"backdrop_path":"/wyg8OaiDFru4NWuEnhCIsF3W1Ek.jpg","genre_ids":[28,35,878],"id":338969,"original_language":"en","original_title":"The Toxic Avenger Unrated","overview":"When a downtrodden janitor, Winston Gooze (Peter Dinklage), is exposed to a catastrophic toxic accident, he’s transformed into a new kind of hero: The Toxic Avenger. Now, Toxie must rise from outcast to savior, taking on ruthless corporate overlords and corrupt forces who threaten his son, his friends, and his community.","popularity":262.4798,"poster_path":"/sIonGSpGNtH72OzbJllPOEMNjVU.jpg","release_date":"2025-08-28","title":"The Toxic Avenger Unrated","video":false,"vote_average":6.272,"vote_count":125},{"adult":false,"backdrop_path":"/a6RkQIOZ6wThQOEDv6lHsfH53hD.jpg","genre_ids":[28,80,53],"id":1186350,"original_language":"ml","original_title":"മാർക്കോ","overview":"The adoptive son of the Adattu family, Marco, sets off on a ruthless quest for vengeance after his brother is brutally murdered, finding only betrayal, loss and unimaginable brutality at every step.","popularity":252.547,"poster_path":"/il3ao5gcF6fZNqo1o9o7lusmEyU.jpg","release_date":"2024-12-20","title":"Marco","video":false,"vote_average":6.4,"vote_count":70},{"adult":false,"backdrop_path":"/5A01YSCPYoCOZOhh9tU7F3Htxkf.jpg","genre_ids":[28,14,27,53],"id":793387,"original_language":"ko","original_title":"거룩한 밤: 데몬 헌터스","overview":"When a devil-worshipping criminal network plunges Seoul into chaos, the police turn to Holy Night—a trio of supernatural demon hunters—to restore order and defeat the rising evil.","popularity":227.8368,"poster_path":"/v3Mo77Qjp6pctpD4eJaNT6kFRSB.jpg","release_date":"2025-04-30","title":"Holy Night: Demon Hunters","video":false,"vote_average":6.4,"vote_count":50},{"adult":false,"backdrop_path":"/bNwxRkm97oLUhSYXpSvQNyWJFmg.jpg","genre_ids":[28,12,53],"id":1109086,"original_language":"hi","original_title":"वॉर 2","overview":"Years ago Agent Kabir went rogue, became India’s greatest villain ever.  As he descends further into the deepest shadows... India sends its deadliest, most lethal agent after him, Agent Vikram  A Special Units Officer who is more than Kabir’s equal and a relentless Terminator driven by his own demons, determined to put a bullet into Kabir’s skull.","popularity":223.952,"poster_path":"/tHUEGjexjpTDO3ggla9JQ6CojxU.jpg","release_date":"2025-08-13","title":"War 2","video":false,"vote_average":6.6,"vote_count":17},{"adult":false,"backdrop_path":"/7QirCB1o80NEFpQGlQRZerZbQEp.jpg","genre_ids":[18,10749],"id":1156594,"original_language":"es","original_title":"Culpa nuestra","overview":"Jenna and Lion's wedding brings about the long-awaited reunion between Noah and Nick after their breakup. Nick's inability to forgive Noah stands as an insurmountable barrier. He, heir to his grandfather's businesses, and she, starting her professional life, resist fueling a flame that's still alive. But now that their paths have crossed again, will love be stronger than resentment?","popularity":205.665,"poster_path":"/yzqHt4m1SeY9FbPrfZ0C2Hi9x1s.jpg","release_date":"2025-10-15","title":"Our Fault","video":false,"vote_average":9.7,"vote_count":3},{"adult":false,"backdrop_path":"/7FnmZCAjAwaHydgpjFKnu11MoWs.jpg","genre_ids":[878,12],"id":617126,"original_language":"en","original_title":"The Fantastic 4: First Steps","overview":"Against the vibrant backdrop of a 1960s-inspired, retro-futuristic world, Marvel's First Family is forced to balance their roles as heroes with the strength of their family bond, while defending Earth from a ravenous space god called Galactus and his enigmatic Herald, Silver Surfer.","popularity":197.4844,"poster_path":"/cm8TNGBGG0aBfWj0LgrESHv8tir.jpg","release_date":"2025-07-23","title":"The Fantastic 4: First Steps","video":false,"vote_average":7.131,"vote_count":1981},{"adult":false,"backdrop_path":"/k6tdiMTO39RQj3dhfspuzprfoe0.jpg","genre_ids":[80],"id":941109,"original_language":"en","original_title":"Play Dirty","overview":"Expert thief Parker gets a shot at a major heist, but to pull it off he and his team must outsmart a South American dictator, the New York mob, and the world's richest man.","popularity":179.6507,"poster_path":"/ovZ0zq0NwRghtWI1oLaM0lWuoEw.jpg","release_date":"2025-09-30","title":"Play Dirty","video":false,"vote_average":6.641,"vote_count":297},{"adult":false,"backdrop_path":"/9IHZeCusOd7RUaQpUrQJlKqjsUZ.jpg","genre_ids":[9648,53,80],"id":1290879,"original_language":"en","original_title":"The Woman in Cabin 10","overview":"On a lavish yacht for an assignment, a journalist sees a passenger go overboard. But when no one believes her, she risks her life to uncover the truth.","popularity":188.0594,"poster_path":"/4kpdyePOlcELQQJcxXPF5GB1Adw.jpg","release_date":"2025-10-09","title":"The Woman in Cabin 10","video":false,"vote_average":6.115,"vote_count":227},{"adult":false,"backdrop_path":"/bWF5ImUscXXYia8owpm8coadR4m.jpg","genre_ids":[28,27,10752],"id":1257009,"original_language":"en","original_title":"Primitive War","overview":"During the Vietnam War, a recon unit ventures to an isolated jungle valley to uncover the fate of a missing platoon. They soon find themselves in a fight for their lives against an unexpected enemy — prehistoric dinosaurs.","popularity":172.6299,"poster_path":"/nWBqU5YXmDVJWWEDJ4u3ZSseNVL.jpg","release_date":"2025-08-21","title":"Primitive War","video":false,"vote_average":6.9,"vote_count":104},{"adult":false,"backdrop_path":"/da1mXvCrQrFcw6BxovCavBFbIvz.jpg","genre_ids":[27,53],"id":1251717,"original_language":"en","original_title":"Vicious","overview":"When Polly receives a mysterious box, it comes with one rule: place inside something she needs, something she hates, and something she loves. If she doesn’t obey, it will consume everything—and everyone—she’s ever known.","popularity":165.8287,"poster_path":"/shKGDGrwqmc9x2aTJcQszoXinq0.jpg","release_date":"2025-09-19","title":"Vicious","video":false,"vote_average":5.856,"vote_count":52},{"adult":false,"backdrop_path":"/2OvpmWYrsv8eMyV3AAqhoMnzMF.jpg","genre_ids":[878,12,28],"id":533533,"original_language":"en","original_title":"TRON: Ares","overview":"A highly sophisticated Program called Ares is sent from the digital world into the real world on a dangerous mission, marking humankind's first encounter with A.I. beings.","popularity":155.0624,"poster_path":"/chpWmskl3aKm1aTZqUHRCtviwPy.jpg","release_date":"2025-10-08","title":"TRON: Ares","video":false,"vote_average":6.5,"vote_count":214},{"adult":false,"backdrop_path":"/jzzpCJWkVZZwAxzzLmtYN0MBWFd.jpg","genre_ids":[27,9648],"id":986097,"original_language":"en","original_title":"HIM","overview":"After suffering a potentially career-ending brain trauma, Cameron Cade receives a lifeline when his hero, legendary eight-time Championship quarterback and cultural megastar Isaiah White, offers to train Cam at Isaiah's isolated compound that he shares with his celebrity influencer wife. But as Cam's training accelerates, Isaiah's charisma begins to curdle into something darker.","popularity":116.0525,"poster_path":"/qPJzcYR2f1O1uynYBCVPPJuOiAH.jpg","release_date":"2025-09-18","title":"HIM","video":false,"vote_average":5.9,"vote_count":131},{"adult":false,"backdrop_path":"/yGByIyqgJerCw7AAphTrTAlrdkJ.jpg","genre_ids":[28,10752,53,36],"id":1328803,"original_language":"en","original_title":"Prisoner of War","overview":"British RAF Wing Commander James Wright is captured by the Japanese during WWII and forced to fight in brutal hand-to-hand combat. The Japanese soldiers get more than they bargained for when Wright’s years of martial arts training in Hong Kong prove him to be a formidable opponent.","p... (set the log level to DEBUG or TRACE to see the full content) 
+ </msg>
+<msg time="2025-10-16T10:29:09.128844" level="INFO">C:\Users\danh.nguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api.themoviedb.org'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-10-16T10:29:09.129286" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>api_session</arg>
+<arg>${endpoint}</arg>
+<arg>headers=${headers}</arg>
+<arg>params=${params}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-10-16T10:29:08.546834" elapsed="0.582521"/>
+</kw>
+<return>
+<value>${response.json()}</value>
+<status status="PASS" start="2025-10-16T10:29:09.129523" elapsed="0.000112"/>
+</return>
+<msg time="2025-10-16T10:29:09.131738" level="INFO">${respone} = {'page': 1, 'results': [{'adult': False, 'backdrop_path': '/9DYFYhmbXRGsMhfUgXM3VSP9uLX.jpg', 'genre_ids': [27], 'id': 1038392, 'original_language': 'en', 'original_title': 'The Conjuring: Last Rites'...</msg>
+<var>${respone}</var>
+<arg>base_url=${base_url}</arg>
+<arg>endpoint=/movie/popular</arg>
+<arg>params=${params}</arg>
+<doc>Get API</doc>
+<status status="PASS" start="2025-10-16T10:29:08.541197" elapsed="0.590622"/>
+</kw>
+<return>
+<value>${respone}</value>
+<status status="PASS" start="2025-10-16T10:29:09.131978" elapsed="0.000092"/>
+</return>
+<msg time="2025-10-16T10:29:09.132978" level="INFO">${response} = {'page': 1, 'results': [{'adult': False, 'backdrop_path': '/9DYFYhmbXRGsMhfUgXM3VSP9uLX.jpg', 'genre_ids': [27], 'id': 1038392, 'original_language': 'en', 'original_title': 'The Conjuring: Last Rites'...</msg>
+<var>${response}</var>
+<arg>base_url=${API_URL}</arg>
+<arg>params=${param_test}</arg>
+<doc>Get popular of movive type</doc>
+<status status="PASS" start="2025-10-16T10:29:08.540235" elapsed="0.592811"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2025-10-16T10:29:09.133925" level="INFO">${total_page} = 53070</msg>
+<var>${total_page}</var>
+<arg>dictionary=${response}</arg>
+<arg>key=total_pages</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2025-10-16T10:29:09.133663" elapsed="0.000291"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${total_page}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:09.134428" elapsed="0.032212"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-16T10:29:09.167515" elapsed="2.317675"/>
+</kw>
+<doc>Verify the list defaults to a specific category (e.g., "Popular") and that all displayed items match the expected sort order for that category.</doc>
+<tag>High</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2025-10-16T10:28:59.553906" elapsed="11.931854"/>
+</test>
+<test id="s1-t2" name="CAT-002" line="22">
+<kw name="Open Web Site" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:11.490238" level="INFO">Opening browser 'chrome' to base url 'https://tmdb-discover.surge.sh'.</msg>
+<arg>${url_test}</arg>
+<arg>${browser_test}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-16T10:29:11.489709" elapsed="11.998453"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-16T10:29:23.488503" elapsed="0.027530"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>text=Previous</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:23.516333" elapsed="0.022891"/>
+</kw>
+<doc>Open web site</doc>
+<status status="PASS" start="2025-10-16T10:29:11.489058" elapsed="12.050390"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-16T10:29:23.540771" level="INFO">${param_test} = {'page': '1', 'api_key': 'add494e96808c55b3ee7f940c9d5e5b6'}</msg>
+<var>${param_test}</var>
+<arg>page=1</arg>
+<arg>api_key=${API_KEY}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-16T10:29:23.540170" elapsed="0.000670"/>
+</kw>
+<kw name="API Get Trend Of Movie Type" owner="common">
+<kw name="API Get Request" owner="common">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-10-16T10:29:23.543195" level="INFO">${full_url} = https://api.themoviedb.org/3trending/movie/week</msg>
+<var>${full_url}</var>
+<arg>${base_url}${endpoint}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-10-16T10:29:23.542871" elapsed="0.000365"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-10-16T10:29:23.543595" level="INFO">Creating Session using : alias=api_session, url=https://api.themoviedb.org/3, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>api_session</arg>
+<arg>${base_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-10-16T10:29:23.543417" elapsed="0.000381"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-16T10:29:23.544314" level="INFO">${headers} = {'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-16T10:29:23.544034" elapsed="0.000323"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-10-16T10:29:23.544781" level="INFO">${params_dict} = {}</msg>
+<var>${params_dict}</var>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-10-16T10:29:23.544560" elapsed="0.000281"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Copy Dictionary" owner="Collections">
+<arg>${params}</arg>
+<arg>${params_dict}</arg>
+<doc>Returns a copy of the given dictionary.</doc>
+<status status="PASS" start="2025-10-16T10:29:23.545489" elapsed="0.000365"/>
+</kw>
+<arg>${params} != ${NONE}</arg>
+<arg>Copy Dictionary</arg>
+<arg>${params}</arg>
+<arg>${params_dict}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-10-16T10:29:23.545030" elapsed="0.000935"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-10-16T10:29:24.107582" level="INFO">GET Request : url=https://api.themoviedb.org/3/trending/movie/week?page=1&amp;api_key=add494e96808c55b3ee7f940c9d5e5b6 
+ path_url=/3/trending/movie/week?page=1&amp;api_key=add494e96808c55b3ee7f940c9d5e5b6 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2025-10-16T10:29:24.107787" level="INFO">GET Response : url=https://api.themoviedb.org/3/trending/movie/week?page=1&amp;api_key=add494e96808c55b3ee7f940c9d5e5b6 
+ status=200, reason=OK 
+ headers={'Content-Type': 'application/json;charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Date': 'Thu, 16 Oct 2025 03:27:59 GMT', 'Content-Encoding': 'gzip', 'Server': 'openresty', 'Cache-Control': 'public, max-age=344', 'x-memc': 'HIT', 'x-memc-key': '359bb9ad4d2a1c3ee9603dab24907ec042a4feade0e68bb26f6eb533cef7fe53', 'x-memc-age': '256', 'x-memc-expires': '344', 'x-az': 'us-east-1a', 'x-task-id': '15b44dd38c0d4ac6b6a6127216dc9787', 'ETag': 'W/"e7b7b868afbf2ce33d0b39df1578bdaa"', 'Vary': 'accept-encoding, Origin', 'X-Cache': 'Hit from cloudfront', 'Via': '1.1 08d7cf3a29e74683572349eef2fe8136.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'YVR52-P1', 'Alt-Svc': 'h3=":443"; ma=86400', 'X-Amz-Cf-Id': 'szTMg61BHD4MlfYX3z7x9ODJNkOeaBNhnmzRjf618x0wJZ51wvwZhA==', 'Age': '233'} 
+ body={"page":1,"results":[{"adult":false,"backdrop_path":"/7QirCB1o80NEFpQGlQRZerZbQEp.jpg","id":1156594,"title":"Our Fault","original_title":"Culpa nuestra","overview":"Jenna and Lion's wedding brings about the long-awaited reunion between Noah and Nick after their breakup. Nick's inability to forgive Noah stands as an insurmountable barrier. He, heir to his grandfather's businesses, and she, starting her professional life, resist fueling a flame that's still alive. But now that their paths have crossed again, will love be stronger than resentment?","poster_path":"/yzqHt4m1SeY9FbPrfZ0C2Hi9x1s.jpg","media_type":"movie","original_language":"es","genre_ids":[18,10749],"popularity":205.665,"release_date":"2025-10-15","video":false,"vote_average":9.7,"vote_count":3},{"adult":false,"backdrop_path":"/2OvpmWYrsv8eMyV3AAqhoMnzMF.jpg","id":533533,"title":"TRON: Ares","original_title":"TRON: Ares","overview":"A highly sophisticated Program called Ares is sent from the digital world into the real world on a dangerous mission, marking humankind's first encounter with A.I. beings.","poster_path":"/chpWmskl3aKm1aTZqUHRCtviwPy.jpg","media_type":"movie","original_language":"en","genre_ids":[878,12,28],"popularity":155.0624,"release_date":"2025-10-08","video":false,"vote_average":6.5,"vote_count":218},{"adult":false,"backdrop_path":"/9IHZeCusOd7RUaQpUrQJlKqjsUZ.jpg","id":1290879,"title":"The Woman in Cabin 10","original_title":"The Woman in Cabin 10","overview":"On a lavish yacht for an assignment, a journalist sees a passenger go overboard. But when no one believes her, she risks her life to uncover the truth.","poster_path":"/4kpdyePOlcELQQJcxXPF5GB1Adw.jpg","media_type":"movie","original_language":"en","genre_ids":[9648,53,80],"popularity":188.0594,"release_date":"2025-10-09","video":false,"vote_average":6.127,"vote_count":233},{"adult":false,"backdrop_path":"/9DYFYhmbXRGsMhfUgXM3VSP9uLX.jpg","id":1038392,"title":"The Conjuring: Last Rites","original_title":"The Conjuring: Last Rites","overview":"Paranormal investigators Ed and Lorraine Warren take on one last terrifying case involving mysterious entities they must confront.","poster_path":"/7JzOmJ1fIU43I3gLHYsY8UzNzjG.jpg","media_type":"movie","original_language":"en","genre_ids":[27],"popularity":432.9578,"release_date":"2025-09-03","video":false,"vote_average":6.947,"vote_count":958},{"adult":false,"backdrop_path":"/538U9snNc2fpnOmYXAPUh3zn31H.jpg","id":575265,"title":"Mission: Impossible - The Final Reckoning","original_title":"Mission: Impossible - The Final Reckoning","overview":"Ethan Hunt and team continue their search for the terrifying AI known as the Entity — which has infiltrated intelligence networks all over the globe — with the world's governments and a mysterious ghost from Hunt's past on their trail. Joined by new allies and armed with the means to shut the Entity down for good, Hunt is in a race against time to prevent the world as we know it from changing forever.","poster_path":"/z53D72EAOxGRqdr7KXXWp9dJiDe.jpg","media_type":"movie","original_language":"en","genre_ids":[28,12,53],"popularity":141.752,"release_date":"2025-05-17","video":false,"vote_average":7.267,"vote_count":1922},{"adult":false,"backdrop_path":"/5XNQBqnBwPA9yT0jZ0p3s8bbLh0.jpg","id":157336,"title":"Interstellar","original_title":"Interstellar","overview":"The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.","poster_path":"/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg","media_type":"movie","original_language":"en","genre_ids":[12,18,878],"popularity":72.2757,"release_date":"2014-11-05","video":false,"vote_average":8.461,"vote_count":38048},{"adult":false,"backdrop_path":"/7FnmZCAjAwaHydgpjFKnu11MoWs.jpg","id":617126,"title":"The Fantastic 4: First Steps","original_title":"The Fantastic 4: First Steps","overview":"Against the vibrant backdrop of a 1960s-inspired, retro-futuristic world, Marvel's First Family is forced to balance their roles as heroes with the strength of their family bond, while defending Earth from a ravenous space god called Galactus and his enigmatic Herald, Silver Surfer.","poster_path":"/cm8TNGBGG0aBfWj0LgrESHv8tir.jpg","media_type":"movie","original_language":"en","genre_ids":[878,12],"popularity":197.4844,"release_date":"2025-07-23","video":false,"vote_average":7.131,"vote_count":1981},{"adult":false,"backdrop_path":"/GNeuKnbZRZj5JhKfnJOPyKJuVA.jpg","id":1197137,"title":"Black Phone 2","original_title":"Black Phone 2","overview":"Four years after escaping The Grabber, Finney Blake is struggling with his life after captivity. When his sister Gwen begins receiving calls in her dreams from the black phone and seeing disturbing visions of three boys being stalked at a winter camp, the siblings become determined to solve the mystery and confront a killer who has grown more powerful in death and more significant to them than either could imagine.","poster_path":"/evbguUd1BwExQgXMjG9n9AHMQpN.jpg","media_type":"movie","original_language":"en","genre_ids":[27,53],"popularity":54.8947,"release_date":"2025-10-15","video":false,"vote_average":6.556,"vote_count":9},{"adult":false,"backdrop_path":"/Q2OajDi2kcO6yErb1IAyVDTKMs.jpg","id":1078605,"title":"Weapons","original_title":"Weapons","overview":"When all but one child from the same class mysteriously vanish on the same night at exactly the same time, a community is left questioning who or what is behind their disappearance.","poster_path":"/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg","media_type":"movie","original_language":"en","genre_ids":[27,9648],"popularity":99.0392,"release_date":"2025-08-04","video":false,"vote_average":7.392,"vote_count":1887},{"adult":false,"backdrop_path":"/ZtcGMc204JsNqfjS9lU6udRgpo.jpg","id":911430,"title":"F1","original_title":"F1","overview":"Racing legend Sonny Hayes is coaxed out of retirement to lead a struggling Formula 1 team—and mentor a young hotshot driver—while chasing one more chance at glory.","poster_path":"/9PXZIUsSDh4alB80jheWX4fhZmy.jpg","media_type":"movie","original_language":"en","genre_ids":[28,18],"popularity":85.7189,"release_date":"2025-06-25","video":false,"vote_average":7.8,"vote_count":2370},{"adult":false,"backdrop_path":"/4QXRStvIJHsHLUf6hr7aweMX7em.jpg","id":7451,"title":"xXx","original_title":"xXx","overview":"Xander Cage is your standard adrenaline junkie with no fear and a lousy attitude. When the US Government \"recruits\" him to go on a mission, he's not exactly thrilled. His mission: to gather information on an organization that may just be planning the destruction of the world, led by the nihilistic Yorgi.","poster_path":"/xeEw3eLeSFmJgXZzmF2Efww0q3s.jpg","media_type":"movie","original_language":"en","genre_ids":[28,12,53,80],"popularity":107.828,"release_date":"2002-08-09","video":false,"vote_average":5.965,"vote_count":4585},{"adult":false,"backdrop_path":"/2ha0wAOqrUcLScStWQcgeOOXapQ.jpg","id":1241921,"title":"A Big Bold Beautiful Journey","original_title":"A Big Bold Beautiful Journey","overview":"Sarah and David are single strangers who meet at a mutual friend’s wedding and soon, through a surprising twist of fate, find themselves on a funny, fantastical, sweeping adventure together where they get to re-live important moments from their respective pasts, illuminating how they got to where they are in the present... and possibly getting a chance to alter their futures.","poster_path":"/uMAkmQlKthQpTMiyPAKOYK3JnMs.jpg","media_type":"movie","original_language":"en","genre_ids":[10749,14,18],"popularity":82.7128,"release_date":"2025-09-17","video":false,"vote_average":6.335,"vote_count":106},{"adult":false,"backdrop_path":"/sSaUmM4bnZJ7PW5dlyRi7iONB65.jpg","id":1010756,"title":"The Strangers: Chapter 2","original_title":"The Strangers: Chapter 2","overview":"When The Strangers learn that one of their victims, Maya, is still alive, they return to finish what they’ve started.","poster_path":"/pqADzs5SJvI2jC0DThPVMuNJcWS.jpg","media_type":"movie","original_language":"en","genre_ids":[27,53],"popularity":149.9505,"release_date":"2025-09-25","video":false,"vote_average":5.391,"vote_count":32},{"adult":false,"backdrop_path":"/eGX66zonvc4bXg3rM08RUxdYSDx.jpg","id":1061474,"title":"Superman","original_title":"Superman","overview":"Superman, a journalist in Metropolis, embarks on a journey to reconcile his Kryptonian heritage with his human upbringing as Clark Kent.","poster_path":"/wPLysNDLffQLOVebZQCbXJEv6E6.jpg","media_type":"movie","original_language":"en","genre_ids":[878,12,28],"popularity":117.5593,"release_date":"2025-07-09","video":false,"vote_average":7.4,"vote_count":3595},{"adult":false,"backdrop_path":"/zpEWFNqoN8Qg1SzMMHmaGyOBTdW.jpg","id":1054867,"title":"One Battle After Another","original_title":"One Battle After Another","overview":"Washed-up revolutionary Bob exists in a state of stoned paranoia, surviving off-grid with his spirited, self-reliant daughter, Willa. When his evil nemesis resurfaces after 16 years and she goes missing, the former radical scrambles to find her, father and daughter both battling the consequences of his past.","poster_path":"/m1jFoahEbeQXtx4zArT2FKdbNIj.jpg","media_type":"movie","original_language":"en","genre_ids":[28,53,80],"popularity":98.7655,"release_date":"2025-09-23","video":false,"vote_average":7.8,"vote_count":846},{"adult":false,"backdrop_path":"/c2dPK558peXs9QzacwzHYQqqS2r.jpg","id":1277988,"title":"Caramelo","original_title":"Caramelo","overview":"After a life-changing diagnosis, a promising chef finds hope and humor with the help of a fur-midable dog friend.","poster_path":"/ur3H6g9xmrLQX2Ioh9z3P904ZSC.jpg","media_type":"movie","original_language":"pt","genre_ids":[35,18],"popularity":115.2934,"release_date":"2025-10-08","video":false,"vote_average":6.902,"vote_count":56},{"adult":false,"backdrop_path":"/jzzpCJWkVZZwAxzzLmtYN0MBWFd.jpg","id":986097,"title":"HIM","original_title":"HIM","overview... (set the log level to DEBUG or TRACE to see the full content) 
+ </msg>
+<msg time="2025-10-16T10:29:24.108121" level="INFO">C:\Users\danh.nguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api.themoviedb.org'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-10-16T10:29:24.108478" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>api_session</arg>
+<arg>${endpoint}</arg>
+<arg>headers=${headers}</arg>
+<arg>params=${params}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-10-16T10:29:23.546165" elapsed="0.562353"/>
+</kw>
+<return>
+<value>${response.json()}</value>
+<status status="PASS" start="2025-10-16T10:29:24.108654" elapsed="0.000072"/>
+</return>
+<msg time="2025-10-16T10:29:24.109701" level="INFO">${respone} = {'page': 1, 'results': [{'adult': False, 'backdrop_path': '/7QirCB1o80NEFpQGlQRZerZbQEp.jpg', 'id': 1156594, 'title': 'Our Fault', 'original_title': 'Culpa nuestra', 'overview': "Jenna and Lion's wedd...</msg>
+<var>${respone}</var>
+<arg>base_url=${base_url}</arg>
+<arg>endpoint=trending/movie/week</arg>
+<arg>params=${params}</arg>
+<doc>Get API</doc>
+<status status="PASS" start="2025-10-16T10:29:23.542253" elapsed="0.567484"/>
+</kw>
+<return>
+<value>${respone}</value>
+<status status="PASS" start="2025-10-16T10:29:24.109814" elapsed="0.000037"/>
+</return>
+<msg time="2025-10-16T10:29:24.110184" level="INFO">${response} = {'page': 1, 'results': [{'adult': False, 'backdrop_path': '/7QirCB1o80NEFpQGlQRZerZbQEp.jpg', 'id': 1156594, 'title': 'Our Fault', 'original_title': 'Culpa nuestra', 'overview': "Jenna and Lion's wedd...</msg>
+<var>${response}</var>
+<arg>base_url=${API_URL}</arg>
+<arg>params=${param_test}</arg>
+<doc>Get trend of movive type</doc>
+<status status="PASS" start="2025-10-16T10:29:23.541426" elapsed="0.568787"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2025-10-16T10:29:24.111436" level="INFO">${total_page} = 500</msg>
+<var>${total_page}</var>
+<arg>dictionary=${response}</arg>
+<arg>key=total_pages</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2025-10-16T10:29:24.111180" elapsed="0.000287"/>
+</kw>
+<kw name="Click Trend Top Menu" owner="home">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${TREND_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:24.112428" elapsed="0.031648"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:24.144802" level="INFO">Clicking element '//a[text()="Trend"]'.</msg>
+<arg>locator=${TREND_TOP_MENU}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-16T10:29:24.144410" elapsed="0.145056"/>
+</kw>
+<doc>CLick trend top menu</doc>
+<status status="PASS" start="2025-10-16T10:29:24.112022" elapsed="0.177640"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:24.301230" level="INFO">${url} = https://tmdb-discover.surge.sh/trend</msg>
+<var>${url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-16T10:29:24.290297" elapsed="0.010994"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${url}</arg>
+<arg>${BASE_URL}/trend</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-10-16T10:29:24.301898" elapsed="0.000230"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${total_page}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:24.303000" elapsed="0.379649"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-16T10:29:24.683468" elapsed="2.467784"/>
+</kw>
+<doc>Click "Trending." Verify the URL changes (if applicable) and the total display show correct.</doc>
+<tag>High</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2025-10-16T10:29:11.487719" elapsed="15.676613"/>
+</test>
+<test id="s1-t3" name="TITLE-03" line="34">
+<kw name="Open Web Site" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:27.167880" level="INFO">Opening browser 'chrome' to base url 'https://tmdb-discover.surge.sh'.</msg>
+<arg>${url_test}</arg>
+<arg>${browser_test}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-16T10:29:27.167511" elapsed="12.958730"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-16T10:29:40.126678" elapsed="0.052344"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>text=Previous</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:40.179363" elapsed="0.038301"/>
+</kw>
+<doc>Open web site</doc>
+<status status="PASS" start="2025-10-16T10:29:27.166675" elapsed="13.051192"/>
+</kw>
+<kw name="Generate Random String" owner="String">
+<msg time="2025-10-16T10:29:40.218989" level="INFO">${random_query} = DLumz4NL</msg>
+<var>${random_query}</var>
+<arg>8</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2025-10-16T10:29:40.218538" elapsed="0.000505"/>
+</kw>
+<kw name="Perform Search" owner="home">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:40.220224" elapsed="0.056851"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-16T10:29:40.277417" elapsed="0.056748"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:40.334872" level="INFO">Typing text 'DLumz4NL' into text field '//input[@placeholder="SEARCH"]'.</msg>
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<arg>text=${keyword}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-16T10:29:40.334455" elapsed="0.160736"/>
+</kw>
+<arg>keyword=${random_query}</arg>
+<doc>Perform search</doc>
+<status status="PASS" start="2025-10-16T10:29:40.219615" elapsed="0.275719"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>No results found.</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:40.495948" elapsed="1.932943"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-16T10:29:42.429693" elapsed="2.310375"/>
+</kw>
+<doc>Search for a random string that is highly unlikely to match any content (e.g., "XYZ12345"). Verify a "No Results Found" message is displayed.</doc>
+<tag>High</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2025-10-16T10:29:27.165613" elapsed="17.587096"/>
+</test>
+<test id="s1-t4" name="TYPE-03" line="42">
+<kw name="Open Web Site" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:44.825104" level="INFO">Opening browser 'chrome' to base url 'https://tmdb-discover.surge.sh'.</msg>
+<arg>${url_test}</arg>
+<arg>${browser_test}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-16T10:29:44.824604" elapsed="11.473482"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.298367" elapsed="0.026971"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>text=Previous</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.325813" elapsed="0.021100"/>
+</kw>
+<doc>Open web site</doc>
+<status status="PASS" start="2025-10-16T10:29:44.820544" elapsed="11.526571"/>
+</kw>
+<kw name="Verify Homepage Shows Default Content" owner="home">
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:56.358331" level="INFO">${url} = https://tmdb-discover.surge.sh/popular</msg>
+<var>${url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.348338" elapsed="0.010047"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${url}</arg>
+<arg>${BASE_URL}/popular</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.359004" elapsed="0.000508"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${POPULAR_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.359785" elapsed="0.031954"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${TREND_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.391959" elapsed="0.027054"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${NEWEST_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.419343" elapsed="0.026842"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${TOP_RATE_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.446515" elapsed="0.025297"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.472153" elapsed="0.028726"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>text=Movie</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.501200" elapsed="0.017637"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>text=Select...</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.519164" elapsed="0.017926"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>1900</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.537398" elapsed="0.015313"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>2024</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.552916" elapsed="0.019759"/>
+</kw>
+<doc>Verify Homepage Shows Default Content</doc>
+<status status="PASS" start="2025-10-16T10:29:56.347882" elapsed="0.224969"/>
+</kw>
+<kw name="Perform Search" owner="home">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.574156" elapsed="0.091034"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.665527" elapsed="0.090557"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:56.756957" level="INFO">Typing text 'The Conjuring: Last Rites' into text field '//input[@placeholder="SEARCH"]'.</msg>
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<arg>text=${keyword}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.756446" elapsed="0.207487"/>
+</kw>
+<arg>keyword=The Conjuring: Last Rites</arg>
+<doc>Perform search</doc>
+<status status="PASS" start="2025-10-16T10:29:56.573762" elapsed="0.390344"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>The Conjuring: Last Rites</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.964794" elapsed="0.017761"/>
+</kw>
+<kw name="Change Discover Options Type" owner="home">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:56.984031" level="INFO">Clicking element '//div[text()="Movie" or text()="TV Shows"]'.</msg>
+<arg>locator=${TYPE_FILTER_SELECT}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-16T10:29:56.983773" elapsed="0.110484"/>
+</kw>
+<kw name="Format String" owner="String">
+<msg time="2025-10-16T10:29:57.095247" level="INFO">${ele_select} = //*[text()="TV Shows"]</msg>
+<var>${ele_select}</var>
+<arg>${ELEMENT_TXT}</arg>
+<arg>${type}</arg>
+<doc>Formats a ``template`` using the given ``positional`` and ``named`` arguments.</doc>
+<status status="PASS" start="2025-10-16T10:29:57.094616" elapsed="0.000688"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:57.096075" level="INFO">Clicking element '//*[text()="TV Shows"]'.</msg>
+<arg>${ele_select}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-16T10:29:57.095596" elapsed="0.124480"/>
+</kw>
+<arg>type=TV Shows</arg>
+<doc>Change discover options type</doc>
+<status status="PASS" start="2025-10-16T10:29:56.983328" elapsed="0.236969"/>
+</kw>
+<kw name="Perform Search" owner="home">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<arg>timeout=${WAIT_ELEMENT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-16T10:29:57.221824" elapsed="0.022695"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-16T10:29:57.244848" elapsed="0.049960"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:29:57.295749" level="INFO">Typing text 'The Conjuring: Last Rites' into text field '//input[@placeholder="SEARCH"]'.</msg>
+<arg>locator=${SEARCH_TOP_MENU}</arg>
+<arg>text=${keyword}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-16T10:29:57.295277" elapsed="0.172541"/>
+</kw>
+<arg>keyword=The Conjuring: Last Rites</arg>
+<doc>Perform search</doc>
+<status status="PASS" start="2025-10-16T10:29:57.221163" elapsed="0.246867"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<msg time="2025-10-16T10:30:02.840415" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-10-16T10:30:02.840691" level="FAIL">Text 'No results found.' did not appear in 5 seconds.</msg>
+<arg>No results found.</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="FAIL" start="2025-10-16T10:29:57.468687" elapsed="5.375600">Text 'No results found.' did not appear in 5 seconds.</status>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-16T10:30:02.845265" elapsed="2.363603"/>
+</kw>
+<doc>Select "TV Shows," then search for a Movie title. Verify "No Results Found" (and vice-versa).</doc>
+<tag>Medium</tag>
+<status status="FAIL" start="2025-10-16T10:29:44.797813" elapsed="20.411942">Text 'No results found.' did not appear in 5 seconds.</status>
+</test>
+<status status="FAIL" start="2025-10-16T10:28:58.642244" elapsed="66.568792"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="3" fail="0" skip="0">High</stat>
+<stat pass="0" fail="1" skip="0">Medium</stat>
+<stat pass="3" fail="0" skip="0">Smoke</stat>
+</tag>
+<suite>
+<stat pass="3" fail="1" skip="0" id="s1" name="Filters">Filters</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

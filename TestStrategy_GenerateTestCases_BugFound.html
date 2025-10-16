@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Strategy v1.0 & Generate Test Cases & Bug Found</title>
+    <style>
+        body { font-family: Calibri, sans-serif; margin: 40px; line-height: 1.6; }
+        h1 { color: #1f4e79; font-size: 24px; border-bottom: 3px solid #1f4e79; padding-bottom: 10px; }
+        h2 { color: #2e75b6; font-size: 18px; margin-top: 30px; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #1f4e79; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .emoji { font-size: 20px; }
+        .high { background-color: #ffebee; }
+        .defect { color: red; font-weight: bold; }
+        footer { text-align: center; margin-top: 50px; font-size: 10px; color: #666; }
+    </style>
+</head>
+<body>
+    <h1>🧪 TEST STRATEGY DOCUMENT & GENERATE TEST CASES & BUG FOUND<br><small>Filtering Options and Pagination</small></h1>
+    
+    <p><strong>Version:</strong> 1.0 | <strong>Date:</strong> October 15, 2025<br>
+    <strong>Author:</strong> Diem Tran | <strong>Status:</strong> Reviewing</p>
+    
+    <h2>📋 TABLE OF CONTENTS</h2>
+    <ol>
+        <li><a href="#intro">Introduction</a></li>
+        <li><a href="#scope">Test Scope</a></li>
+        <li><a href="#scenarios">Test Scenarios</a></li>
+        <li><a href="#cases">Detailed Test Cases</a></li>
+        <li><a href="#matrix">Coverage Matrix</a></li>
+        <li><a href="#risks">Risks & Known Issues</a></li>
+        <li><a href="#criteria">Entry/Exit Criteria</a></li>
+        <li><a href="#approval">Approval</a></li>
+		<li><a href="#generatetest">Not Scope of Test Strategy: Which cases did you generate? And why?</a></li>
+		<li><a href="#defect">Not Scope of Test Strategy: Found Defects</a></li>
+    </ol>
+    
+    <h2 id="intro">1. INTRODUCTION</h2>
+    <p><strong>Purpose:</strong> This Test Plan defines comprehensive step-by-step test descriptions for functional testing of https://tmdb-discover.surge.sh/, It is the Discover Demo Website, a movie/TV show listing platform similar to IMDb. The goal is to validate all Filtering Options and Pagination functionality.<br>
+    <strong>Creative Approach:</strong> Tests are written as narratives featuring personas (Alice, Bob, Charlie, Dana) to make scenarios engaging and memorable.<br>
+	<strong>Key Features to Test:</strong>
+	<table>
+	<tr><th>Feature</th><th>Detail</th></tr>
+	<tr><td>Categories</td><td>Popular, Trending, Newest, Top Rated</td></tr>
+	<tr><td>Titles</td><td>Search by partial/exact match</td></tr>
+	<tr><td>Type</td><td>Movies or TV Shows</td></tr>
+	<tr><td>Year of Release</td><td>Range input</td></tr>
+	<tr><td>Rating</td><td>Min/Max slider</td></tr>
+	<tr><td>Genre</td><td>Dropdown (Action, Sci-Fi, etc.)</td></tr>
+	<tr><td>Pagination</td><td>Next/Prev navigation</td></tr>
+	</table>
+	<br>
+    <strong>Total Test Cases:</strong> <strong style="color:green">25</strong> (20 Pos + 5 Neg)</p>
+    
+    <h2 id="scope">2. TEST SCOPE</h2>
+    <table>
+        <tr><th>IN SCOPE</th><th>OUT OF SCOPE</th></tr>
+        <tr><td>✓ Filter combinations<br>✓ Pagination 1-10<br>✓ Known issues (negative tests)<br>✓ Cross-browser (Chrome only for demo)<br>✓ Data assertions (ratings, counts)<br>✓ HTML reports with screenshots</td>
+        <td>✗ Performance<br>✗ Mobile/responsive<br>✗ API backend validation<br>✗ Other browsers (initially)</td></tr>
+    </table>
+    
+    <h2 id="scenarios">3. TEST SCENARIOS</h2>
+    <h3>🎬 Scenario 1: Filtering Options: </h3><p>Categories (Popular, Trending, Newest, Top Rated)</p>
+	<h3>🎬 Scenario 2: Filtering Options: </h3><p>Titles (Search)</p>
+	<h3>🎬 Scenario 3: Filtering Options: </h3><p>Type (Movies or TV Shows Toggle)</p>
+	<h3>🎬 Scenario 4: Filtering Options: </h3><p>Year of Release, Rating, and Genre (Combinatorial Testing)</p>
+	<h3>🎬 Scenario 5: Pagination: </h3><p>Next/Prev navigation</p>
+    
+    <h2 id="cases">4. DETAILED TEST CASES</h2>
+    <h3>🎬 Scenario 1: Filtering Options: Categories (Popular, Trending, Newest, Top Rated)</h3>
+	<table>
+        <tr><th>ID</th><th>Test Case Description</th><th>Steps/Validation</th></tr>
+        <tr class="high"><td>CAT-001</td><td>Default Category Load</td><td>Verify the list defaults to a specific category (e.g., "Popular") and that all displayed items match the expected sort order for that category.</td></tr>
+		<tr class="high"><td>CAT-002</td><td>Switching Categories</td><td>Click "Trending." Verify the URL changes (if applicable) and the first 10 titles displayed are different from the "Popular" list.</td></tr>
+		<tr class="high"><td>CAT-003</td><td>Filter Persistence Check</td><td>Apply a Genre filter, then switch from "Popular" to "Top Rated." Verify the Genre filter remains active on the new category list.</td></tr>
+    </table>
+	
+	<h3>🎬 Scenario 2: Filtering Options: Titles (Search)</h3>
+	<table>
+        <tr><th>ID</th><th>Test Case Description</th><th>Steps/Validation</th></tr>
+        <tr class="high"><td>TITLE-01</td><td>Valid Title Search</td><td>Search for a known movie title (e.g., "Avatar"). Verify only the results containing that title are displayed.</td></tr>
+		<tr class="high"><td>TITLE-02</td><td>Partial Title Search</td><td>Search using 3-4 letters (e.g., "Bat"). Verify the search results are correctly narrowed down and include titles like "Batman," "Battleship," etc.</td></tr>
+		<tr class="high"><td>TITLE-03</td><td>No Results Found</td><td>Search for a random string that is highly unlikely to match any content (e.g., "XYZ12345"). Verify a "No Results Found" message is displayed.</td></tr>
+		<tr class="high"><td>TITLE-04</td><td>Search Field Clearance</td><td>Enter text, click the "Clear" button (or delete the text). Verify the list returns to the unfiltered state (or the current category's list).</td></tr>
+		<tr class="high"><td>TITLE-05</td><td>Empty Search Query</td><td>Enter nothing into the search box and press Enter/Click Search. Verify the list should remain in its current state (default category or last filter applied). No error message should display.</td></tr>
+		<tr class="high"><td>TITLE-06</td><td>Invalid/Non-Existent Title/Special Characters</td><td>Search for a random string or special characters or injection syntax. Verify the system should display "No Results Found" or treat the input as a literal search string. No unexpected data access or system crash occurs.</td></tr>
+		<tr class="high"><td>TITLE-07</td><td>Excessively Long Input</td><td>Enter a title string much longer than a typical movie title (e.g., 500 characters). Verify the search box should handle the input without crashing, and either return "No Results Found" or truncate the input and return valid matches.</td></tr>
+		
+    </table>
+	
+	<h3>🎬 Scenario 3: Filtering Options: Type(Movies or TV Shows Toggle)</h3>
+	<table>
+        <tr><th>ID</th><th>Test Case Description</th><th>Steps/Validation</th></tr>
+        <tr class="high"><td>TYPE-01</td><td>Movie List Check</td><td>Select "Movies." Inspect the API call (or hover over cards) to confirm all results have the type "movie".</td></tr>
+		<tr class="high"><td>TYPE-02</td><td>TV Show List Check</td><td>Select "TV Shows." Inspect the API call (or hover over cards) to confirm all results have the type "tv".</td></tr>
+		<tr class="high"><td>TYPE-03</td><td>Type and Title Combination</td><td>Select "TV Shows," then search for a Movie title. Verify "No Results Found" (and vice-versa).</td></tr>
+    </table>
+	
+	<h3>🎬 Scenario 4: Filtering Options: Year of Release, Rating, and Genre (Combinatorial Testing)</h3>
+	<table>
+        <tr><th>ID</th><th>Test Case Description</th><th>Steps/Validation</th></tr>
+        <tr class="high"><td>COMB-01</td><td>Single Filter Validation (Year)</td><td>Select "Year: 2024." Verify the release date metadata for all displayed items is in the year 2024.</td></tr>
+		<tr class="high"><td>COMB-02</td><td>Boundary/Range Testing (Rating)</td><td>Apply a Rating filter with a range (e.g., 3.0 to 4.0). Verify all displayed items have ratings strictly within this range.</td></tr>
+		<tr class="high"><td>COMB-03</td><td>Multiple Filter Interaction</td><td>Select Type: Movies, Genre: Action, and Year: 2018. Verify every displayed card is a Movie, in the Action genre, released in 2018.</td></tr>
+		<tr class="high"><td>COMB-04</td><td>Contradictory Filters</td><td>Select a Genre: Documentary and a Rating: < 1.0. Check if the site handles a potential zero-result query gracefully (expected: "No Results Found").</td></tr>
+		<tr class="high"><td>COMB-05</td><td>Filter Clearing/Reset</td><td>Clear an individual filter or reset the entire filter panel, and verify the list returns to the default, unfiltered state.</td></tr>
+		<tr class="high"><td>COMB-06</td><td>Impossible Year Range</td><td>Select a Year of Release that is in the future (e.g., 2026 or later, assuming current date is 2025), and verify the list should be empty with "No Results Found."</td></tr>
+		<tr class="high"><td>COMB-07</td><td>Contradictory Genres</td><td>Select two genres that are rarely, if ever, combined (e.g., Genre: Horror and Genre: Family), and verify "No Results Found" or the list is significantly narrowed down (if the platform allows multi-genre selection).</td></tr>
+    </table>
+	
+	<h3>🎬 Scenario 5: Pagination: Next/Prev navigation</h3>
+	<table>
+        <tr><th>ID</th><th>Test Case Description</th><th>Steps/Validation</th></tr>
+        <tr class="high"><td>PAG-01</td><td>Initial Page Load</td><td>Verify the first page (Page 1) displays the expected number of items (e.g., 20 items).</td></tr>
+		<tr class="high"><td>PAG-02</td><td>Navigation to Next Page</td><td>Click the "Next" button or Page 2 link. Verify the URL is updated (e.g., to include ?page=2), and the displayed list is a new set of titles.</td></tr>
+		<tr class="high"><td>PAG-03</td><td>Navigation to Previous Page</td><td>After navigating to Page 2, click the "Previous" button or Page 1 link. Verify the list returns to the original set of titles from PAG-01.</td></tr>
+		<tr class="high"><td>PAG-04</td><td>Filter Persistence Across Pages</td><td>Apply a specific Genre filter. Navigate from Page 1 to Page 3. Verify all titles on Page 3 still belong to the selected Genre.</td></tr>
+		<tr class="high"><td>PAG-05</td><td>Boundary Condition (Last Page)</td><td>Navigate to the known last available page. Verify the "Next" button is correctly disabled or hidden.</td></tr>
+		<tr class="high"><td>PAG-06</td><td>Empty State Pagination</td><td>Apply a set of contradictory filters that yield zero results. Verify that the Pagination controls are hidden or disabled, as there are no subsequent pages to show.</td></tr>
+    </table>
+    
+    <h2 id="matrix">5. COVERAGE MATRIX</h2>
+    <table>
+        <tr><th>Feature</th><th>Positive</th><th>Negative</th><th>Total</th></tr>
+        <tr><td>Filtering Options</td><td>15</td><td>5</td><td>20</td></tr>
+        <tr><td>Pagination</td><td>5</td><td>2</td><td>7</td></tr>
+        <tr><td><strong>TOTAL</strong></td><td><strong>20</strong></td><td><strong>7</strong></td><td><strong>27</strong></td></tr>
+    </table>
+    
+    <h2 id="risks">6. RISKS & KNOWN ISSUES</h2>
+    <table>
+        <tr><th>KNOWN ISSUES</th><th>Detail</th></tr>
+        <tr class="high"><td><span class="defect">Refreshing/Accessing</span></td><td>Refreshing/Accessing the page using specific slugs (e.g., https://tmdb- discover.surge.sh/popular) may not work as expected.</td></tr>
+        <tr class="high"><td><span class="defect">Pagination</span></td><td>Pagination works for the initial few pages, but the last few pages may not function properly</td></tr>
+    </table>
+	<table>
+        <tr><th>Risk</th><th>Impact</th><th>Mitigation Strategy</th></tr>
+        <tr class="high"><td><span class="defect">Large Data set</span></td><td>Trying to test against all data is infeasible and inefficient. Relying solely on the top 20 or 50 items might miss edge cases buried deep in the dataset.</td><td>Design tests to intentionally pick data points from different parts of the set</td></tr>
+    </table>
+    
+    <h2 id="criteria">7. ENTRY/EXIT CRITERIA</h2>
+    <p><strong>Entry:</strong> Site UP ✓ Robot installed ✓<br>
+    <strong>Exit:</strong> 80% pass ✓ Defects logged ✓ Reports generated ✓</p>
+    
+    <h2 id="approval">8. APPROVAL</h2>
+    <table>
+        <tr><th>Role</th><th>Name</th><th>Signature</th><th>Date</th></tr>
+        <tr><td>QA Manager</td><td>________</td><td>________</td><td>________</td></tr>
+    </table>
+	
+	<h2 id="generatetest">9. Not Scope of Test Strategy: Which cases did you generate? And why?</h2>
+	<table>
+        <tr><th>Scenario</th><th>ID</th><th>Test Case Description</th><th>Reason for Selecting</th></tr>
+		<tr><td>1</td><td>CAT-001</td><td>Default Category Load</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>1</td><td>CAT-002</td><td>Switching Categories</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>1</td><td>CAT-003</td><td>Filter Persistence Check</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>2</td><td>TITLE-01</td><td>Valid Title Search</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>2</td><td>TITLE-02</td><td>Partial Title Search</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>2</td><td>TITLE-03</td><td>No Results Found</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>2</td><td>TITLE-06</td><td>Invalid/Non-Existent Title/Special Characters</td><td>Confirm how does the system handle errors/exceptions.</td></tr>	
+		<tr><td>3</td><td>TYPE-001</td><td>Movie List Check</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>3</td><td>TYPE-002</td><td>TV Show List Check</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>3</td><td>TYPE-003</td><td>Type and Title Combination</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>4</td><td>COMB-01</td><td>Single Filter Validation (Year)</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>4</td><td>COMB-02</td><td>Boundary/Range Testing (Rating</Boundary/Range Testing (Ratingtd><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>4</td><td>COMB-03</td><td>Multiple Filter Interaction</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>4</td><td>COMB-05</td><td>Filter Clearing/Reset</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>4</td><td>COMB-06</td><td>Impossible Year Range</td><td>Confirm how does the system handle errors/exceptions.</td></tr>
+		<tr><td>4</td><td>COMB-07</td><td>Contradictory Genres</td><td>Confirm the core functionalities are stable and operational.</td></tr>	
+		<tr><td>5</td><td>PAG-01</td><td>Initial Page Load</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>5</td><td>PAG-02</td><td>Navigation to Next Page</Boundary/Range Testing (Ratingtd><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>5</td><td>PAG-03</td><td>Navigation to Previous Page</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>5</td><td>PAG-04</td><td>Filter Persistence Across Pages</td><td>Confirm the core functionalities are stable and operational.</td></tr>
+		<tr><td>5</td><td>PAG-05</td><td>Empty State Pagination</td><td>CConfirm how does the system handle errors/exceptions.</td></tr>
+		<tr><td>5</td><td>PAG-06</td><td>Contradictory Genres</td><td>Confirm how does the system handle errors/exceptions.</td></tr>
+		
+	</table>
+	
+	<h2 id="defect">10. Not Scope of Test Strategy: Found Defects</h2>
+	
+	<table>
+        <tr><th>#</th><th>ID</th><th>Title</th></tr>
+		<tr><td>1</td><td>DEF-001</td><td>Year Filter: The data of year 2025 is dispaled when To Year is 2025</td></tr>
+		<tr><td>2</td><td>DEF-002</td><td>Year Filter: There is no warning/ error is shown in case seleting From Year greater than To Year</td></tr>
+		<tr><td>3</td><td>DEF-003</td><td>Genre Filter: The data of another Genres are displayed event though selecting specific Genri</td></tr>
+		<tr><td>4</td><td>DEF-004</td><td>Genre Filter: Some items in dropdown of Movie and TV Shows are duplicated</td></tr>
+		<tr><td>5</td><td>DEF-005</td><td>Type Filter: The data of Movie and TV Shows are duplicated, ex: The Conjuring: Last Rites</td></tr>
+		<tr><td>6</td><td>DEF-006</td><td>Ratings Filter: he data of another Ratings are displayed event though selecting specific Ratings. Ex: Select Ratings 1 => Display 10 Movies => Select Ratings 2 => Display 12 Movies that includes Movies of Ratings 1</td></tr>
+		<tr><td>7</td><td>DEF-007</td><td>Type Filter: The data of Movie and TV Shows are duplicated, ex: The Conjuring: Last Rites</td></tr>
+		<tr><td>8</td><td>DEF-008</td><td>General: The CCS is broken when using mobile phone</td></tr>
+	</table>
+    
+    <footer>
+        <hr>
+        <p><strong>Test Strategy v1.0 & Generate Test Cases & Bug Found</strong> | Pages: 1 | Ready for Implementation<br>
+        Generated by Diem Tran • October 15, 2025</p>
+    </footer>
+</body>
+</html>
